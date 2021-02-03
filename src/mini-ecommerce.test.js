@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
-import App from "./mini-ecommerce";
+import MiniEcommerce from "./mini-ecommerce";
 
 test("renders learn react link", () => {
-  render(<App />);
+  render(<MiniEcommerce />);
   const linkElement = screen.getByText(/learn react/i);
   expect(linkElement).toBeInTheDocument();
 });
