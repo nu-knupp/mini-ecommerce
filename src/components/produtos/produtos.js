@@ -1,19 +1,33 @@
 import React, { useState } from "react";
 import ListarProdutos from "./listar-produtos";
 import PropTypes from "prop-types";
-import Alert from "react-bootstrap";
+import Alert from "react-bootstrap/Alert";
 
 function Produtos(props) {
-  const [exibirMSG, setExibirMsg] = useState(false);
+  const [exibirMsg, setExibirMsg] = useState(false);
   const [produto, setProduto] = useState("");
 
   function visivel() {
     return props.visivel ? null : "hidden";
   }
 
+  function exibirMensagem(produto) {
+    setExibirMsg(true);
+    setProduto(produto.nome);
+    setTimeout(() => {
+      setExibirMsg(false);
+    }, 3000);
+  }
+
   return (
     <div className={visivel()}>
-      <ListarProdutos />
+      <Alert variant="success" style={{ margin: "10px" }} show={exibirMsg}>
+        <b>{produto}</b> Adicionado ao carrinho com sucesso!
+      </Alert>
+      <ListarProdutos
+        exibirMensagem={exibirMensagem}
+        adicionarProduto={props.adicionarProduto}
+      />
     </div>
   );
 }
