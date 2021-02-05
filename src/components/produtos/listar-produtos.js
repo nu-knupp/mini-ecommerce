@@ -2,8 +2,10 @@ import React from "react";
 import placeholder from "../../imagens/mini-ecommerce.png";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
+import PropTypes from "prop-types";
+import { propTypes } from "react-bootstrap/esm/Image";
 
-function ListarProdutos() {
+function ListarProdutos(props) {
   const produtos = [
     { nome: "Aprenda Java", preco: "R$ 59,99" },
     { nome: "JacaScript em 24 horas", preco: "R$ 19,99" },
@@ -17,6 +19,8 @@ function ListarProdutos() {
 
   function handleComprar(event, produto) {
     event.preventDefault();
+    props.adicionarProduto(produto);
+    props.exibirMensagem(produto);
   }
 
   function render() {
@@ -48,5 +52,10 @@ function ListarProdutos() {
 
   return render();
 }
+
+ListarProdutos.propTypes = {
+  adicionarProduto: PropTypes.func.isRequired,
+  exibirMensagem: PropTypes.func.isRequired,
+};
 
 export default ListarProdutos;
