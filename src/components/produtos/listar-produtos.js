@@ -3,7 +3,6 @@ import placeholder from "../../imagens/mini-ecommerce.png";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import PropTypes from "prop-types";
-import { propTypes } from "react-bootstrap/esm/Image";
 
 function ListarProdutos(props) {
   const produtos = [
