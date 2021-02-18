@@ -7,7 +7,7 @@ import PropTypes from "prop-types";
 function ListarProdutos(props) {
   const produtos = [
     { nome: "Aprenda Java", preco: "R$ 59,99" },
-    { nome: "JacaScript em 24 horas", preco: "R$ 19,99" },
+    { nome: "JavaScript em 24 horas", preco: "R$ 19,99" },
     { nome: "React em 7 dias", preco: "R$ 29,99" },
     { nome: "Algoritmos e Estrutura de Dados", preco: "R$ 25,99" },
     { nome: "Start-Up", preco: "R$ 29,99" },
@@ -33,7 +33,7 @@ function ListarProdutos(props) {
         <Card.Img variant="top" src={placeholder} />
         <Card.Body className="text-center">
           <Card.Title style={{ height: "40px" }}>
-            {/* Nome do produto */}
+            {produto.nome}
           </Card.Title>
           <Card.Text>Descrição do produto aqui...</Card.Text>
           <Button
