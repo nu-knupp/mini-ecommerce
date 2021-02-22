@@ -62,14 +62,53 @@ function Checkout(props) {
               placeholderText="Selecione a data"
               withPortal
             />
+          </Col>
+        </Form.Group>
+        <Form.Group as={Row} controlId="cpf">
+          <Form.Label column sm={3}>
+            CPF
+          </Form.Label>
+          <Col sm={9}>
             <Form.Control
               type="text"
-              placeholder="Digite o seu nome completo"
-              name="nomeCompleto"
-              data-testid="txt-nome-completo"
+              placeholder="Digite o seu CPF"
+              name="cpf"
+              data-testid="txt-cpf"
             />
             <Form.Control.Feedback type="invalid">
-              Digite o seu nome completo (mínimo 5 caracteres).
+              Digite um CPF válido.
+            </Form.Control.Feedback>
+          </Col>
+        </Form.Group>
+        <Form.Group as={Row} controlId="endereco">
+          <Form.Label column sm={3}>
+            Endereço
+          </Form.Label>
+          <Col sm={9}>
+            <Form.Control
+              type="text"
+              placeholder="Digite o seu endereço completo"
+              name="endereco"
+              data-testid="txt-endereco"
+            />
+            <Form.Control.Feedback type="invalid">
+              Digite o seu endereço.
+            </Form.Control.Feedback>
+          </Col>
+        </Form.Group>
+        <Form.Group as={Row} controlId="estado">
+          <Form.Label column sm={3}>
+            Estado
+          </Form.Label>
+          <Col sm={9}>
+            <Form.Control
+              as="select"
+              name="estado"
+              data-testid="txt-estado">
+                {/* listar os estados aqui */}
+            </Form.Control>
+            <Form.Control.Feedback type="invalid">
+              Selecione o seu estado.
             </Form.Control.Feedback>
           </Col>
         </Form.Group>
