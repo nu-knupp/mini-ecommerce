@@ -15,6 +15,7 @@ function Checkout(props) {
     >
       <h3 className="text-center">Finalizar Compra</h3>
       <Form noValidate style={{ margin: '10px' }}>
+
         <Form.Group as={Row} controlId="email">
           <Form.Label column sm={3}>
             Email
@@ -31,6 +32,7 @@ function Checkout(props) {
             </Form.Control.Feedback>
           </Col>
         </Form.Group>
+
         <Form.Group as={Row} controlId="nomeCompleto">
           <Form.Label column sm={3}>
             Nome Completo
@@ -47,6 +49,7 @@ function Checkout(props) {
             </Form.Control.Feedback>
           </Col>
         </Form.Group>
+
         <Form.Group as={Row} controlId="dataNascimento">
           <Form.Label column sm={3}>
             Data de nascimento
@@ -64,6 +67,7 @@ function Checkout(props) {
             />
           </Col>
         </Form.Group>
+
         <Form.Group as={Row} controlId="cpf">
           <Form.Label column sm={3}>
             CPF
@@ -80,6 +84,7 @@ function Checkout(props) {
             </Form.Control.Feedback>
           </Col>
         </Form.Group>
+
         <Form.Group as={Row} controlId="endereco">
           <Form.Label column sm={3}>
             Endereço
@@ -96,6 +101,7 @@ function Checkout(props) {
             </Form.Control.Feedback>
           </Col>
         </Form.Group>
+
         <Form.Group as={Row} controlId="estado">
           <Form.Label column sm={3}>
             Estado
@@ -105,6 +111,7 @@ function Checkout(props) {
               as="select"
               name="estado"
               data-testid="txt-estado">
+                <option value="">Selecione o estado</option>
                 {/* listar os estados aqui */}
             </Form.Control>
             <Form.Control.Feedback type="invalid">
@@ -112,6 +119,65 @@ function Checkout(props) {
             </Form.Control.Feedback>
           </Col>
         </Form.Group>
+
+        <Form.Group as={Row} controlId="cidade">
+          <Form.Label column sm={3}>
+            Cidade
+          </Form.Label>
+          <Col sm={9}>
+            <Form.Control
+              as="select"
+              name="cidade"
+              data-testid="cidade">
+                <option value="">Selecione a cidade</option>
+                {/* listar as cidades aqui */}
+            </Form.Control>
+            <Form.Control.Feedback type="invalid">
+              Selecione o sua cidade.
+            </Form.Control.Feedback>
+          </Col>
+        </Form.Group>
+
+        <Form.Group as={Row} controlId="cep">
+          <Form.Label column sm={3}>
+            CEP
+          </Form.Label>
+          <Col sm={9}>
+            <Form.Control
+              type="text"
+              placeholder="Digite o seu CEP"
+              name="cep"
+              data-testid="txt-cep"
+            />
+            <Form.Control.Feedback type="invalid">
+              Digite o seu CEP.
+            </Form.Control.Feedback>
+          </Col>
+        </Form.Group>
+
+        <Form.Group as={Row} controlId="emailPromocional">
+          <Form.Label column sm={12}>
+            Deseja receber email com promoções?
+          </Form.Label>
+          <Form.Check
+            inline
+            name="emailPromocional"
+            type="radio"
+            id="promocaoSim"
+            value="S"
+            label="Sim"
+            style={{ marginLeft: '15px' }}
+          />
+          <Form.Check
+            inline
+            name="emailPromocional"
+            type="radio"
+            id="promocaoSim"
+            value="N"
+            label="Não"
+          />
+        </Form.Group>
+
       </Form>
     </Jumbotron>
   );
