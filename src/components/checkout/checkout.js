@@ -4,6 +4,7 @@ import 'react-datepicker/dist/react-datepicker.css';
 import DatePicker, { registerLocale } from 'react-datepicker';
 import pt from 'date-fns/locale/pt';
 import PropTypes from 'prop-types';
+import ListarEstados from './listar-estados';
 
 registerLocale('pt', pt);
 
@@ -15,7 +16,6 @@ function Checkout(props) {
     >
       <h3 className="text-center">Finalizar Compra</h3>
       <Form noValidate style={{ margin: '10px' }}>
-
         <Form.Group as={Row} controlId="email">
           <Form.Label column sm={3}>
             Email
@@ -111,8 +111,7 @@ function Checkout(props) {
               as="select"
               name="estado"
               data-testid="txt-estado">
-                <option value="">Selecione o estado</option>
-                {/* listar os estados aqui */}
+                <ListarEstados />
             </Form.Control>
             <Form.Control.Feedback type="invalid">
               Selecione o seu estado.
@@ -178,7 +177,55 @@ function Checkout(props) {
           />
         </Form.Group>
 
+        <Form.Group as={Row} controlId="termosCondicoes">
+          <Form.Check 
+            name="termosCondicoes"
+            label="Concordo com os termos e condições"
+            style={{ marginLeft: '15px' }}
+            data-testid="check-termos-condicoes"
+          />
+        </Form.Group>
+
+        <Form.Group as={Row} controlId="finalizarCompra">
+          <Col className="text-center" sm={12}>
+            <Button 
+              type="submit"
+              variant="success"
+              data-testid="btn-finalizar-compra"
+            >
+              Finalizar Compra
+            </Button>
+          </Col>
+        </Form.Group>
       </Form>
+      
+      <Modal show={false} data-testeid="model-compra-sucesso">
+        <Modal.Header closeButton>
+          <Modal.Title>Compre realizada com sucesso!</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          Um email de confirmação foi enviado com os detalhes da transição.
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="sucesso">
+            Continuar
+          </Button>
+        </Modal.Footer>
+      </Modal>
+
+      <Modal show={false} data-testeid="modal-erro-comprar">
+        <Modal.Header closeButton>
+          <Modal.Title>Erro ao processar pedido.</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          Tente novamente em instantes.
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="warning">
+            Contitnuar
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </Jumbotron>
   );
 }
