@@ -3,41 +3,41 @@ import React from 'react';
 function ListarEstados() {
   
     const estados = [
-        {"sigla": "", "nome": "Selecione o estado"},
-        {"sigla": "AC", "nome": "Acre"},
-        {"sigla": "AL", "nome": "Alagoas"},
-        {"sigla": "AM", "nome": "Amazonas"},
-        {"sigla": "AP", "nome": "Amapá"},
-        {"sigla": "BA", "nome": "Bahia"},
-        {"sigla": "CE", "nome": "Ceará"},
-        {"sigla": "DF", "nome": "Distrito Federal"},
-        {"sigla": "ES", "nome": "Espírito Santo"},
-        {"sigla": "GO", "nome": "Goiás"},
-        {"sigla": "MA", "nome": "Maranhão"},
-        {"sigla": "MG", "nome": "Minas Gerais"},
-        {"sigla": "MS", "nome": "Mato Grosso do Sul"},
-        {"sigla": "MT", "nome": "Mato Grosso"},
-        {"sigla": "PA", "nome": "Pará"},
-        {"sigla": "PB", "nome": "Paraíba"},
-        {"sigla": "PE", "nome": "Pernambuco"},
-        {"sigla": "PI", "nome": "Piauí"},
-        {"sigla": "PR", "nome": "Paraná"},
-        {"sigla": "RJ", "nome": "Rio de Janeiro"},
-        {"sigla": "RN", "nome": "Rio Grande do Norte"},
-        {"sigla": "RO", "nome": "Rondônia"},
-        {"sigla": "RR", "nome": "Roraima"},
-        {"sigla": "RS", "nome": "Rio Grande do Sul"},
-        {"sigla": "SC", "nome": "Santa Catarina"},
-        {"sigla": "SE", "nome": "Sergipe"},
-        {"sigla": "SP", "nome": "São Paulo"},
-        {"sigla": "TO", "nome": "Tocantins"}
+        {'sigla': '', 'nome': 'Selecione o estado'},
+        {'sigla': 'AC', 'nome': 'Acre (AC)'},
+        {'sigla': 'AL', 'nome': 'Alagoas (AL)'},
+        {'sigla': 'AM', 'nome': 'Amazonas (AM)'},
+        {'sigla': 'AP', 'nome': 'Amapá (AP)'},
+        {'sigla': 'BA', 'nome': 'Bahia (BA)'},
+        {'sigla': 'CE', 'nome': 'Ceará (CE)'},
+        {'sigla': 'DF', 'nome': 'Distrito Federal (DF)'},
+        {'sigla': 'ES', 'nome': 'Espírito Santo (ES)'},
+        {'sigla': 'GO', 'nome': 'Goiás (GO)'},
+        {'sigla': 'MA', 'nome': 'Maranhão (MA)'},
+        {'sigla': 'MG', 'nome': 'Minas Gerais (MG)'},
+        {'sigla': 'MS', 'nome': 'Mato Grosso do Sul (MS)'},
+        {'sigla': 'MT', 'nome': 'Mato Grosso (MT)'},
+        {'sigla': 'PA', 'nome': 'Pará (PA)'},
+        {'sigla': 'PB', 'nome': 'Paraíba (PB)'},
+        {'sigla': 'PE', 'nome': 'Pernambuco (PE)'},
+        {'sigla': 'PI', 'nome': 'Piauí (PI)'},
+        {'sigla': 'PR', 'nome': 'Paraná (PR)'},
+        {'sigla': 'RJ', 'nome': 'Rio de Janeiro (RJ)'},
+        {'sigla': 'RN', 'nome': 'Rio Grande do Norte (RN)'},
+        {'sigla': 'RO', 'nome': 'Rondônia (RO)'},
+        {'sigla': 'RR', 'nome': 'Roraima (RR)'},
+        {'sigla': 'RS', 'nome': 'Rio Grande do Sul (RS)'},
+        {'sigla': 'SC', 'nome': 'Santa Catarina (SC)'},
+        {'sigla': 'SE', 'nome': 'Sergipe (SE)'},
+        {'sigla': 'SP', 'nome': 'São Paulo (SP)'},
+        {'sigla': 'TO', 'nome': 'Tocantins (TO)'}
     ];
 
     return estados.map(estado => 
         <option
             key={estado.sigla}
             value={estado.sigla}
-            data-testeid={estado.sigla}
+            data-testid={estado.sigla}
         >
             {estado.nome}
         </option>
