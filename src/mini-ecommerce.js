@@ -3,7 +3,6 @@ import "./mini-ecommerce.css";
 import Menu from "./components/menu/menu";
 import Produtos from "./components/produtos/produtos";
 import Checkout from "./components/checkout/checkout";
-import { faLessThanEqual } from "@fortawesome/free-solid-svg-icons";
 
 function MiniEcommerce() {
   const [carrinho, setCarrinho] = useState({ produtos: [] });
@@ -37,7 +36,11 @@ function MiniEcommerce() {
     setExibirProdutos(true);
   }
 
-  function handleExibirCheckout(){
+  function handleLimparCarrinho() {
+    setCarrinho({ produtos: [] });
+  }
+
+  function handleExibirCheckout() {
     setExibirCheckout(true)
     setExibirProdutos(false)
     setTotal(total);
@@ -45,16 +48,22 @@ function MiniEcommerce() {
 
   return (
     <div>
-      <Menu 
+      <Menu
         produtos={carrinho.produtos}
         handleExibirProdutos={handleExibirProdutos}
         handleExibirCheckout={handleExibirCheckout}
       />
-      <Produtos 
-        visivel={exibirProdutos} 
-        adicionarProduto={adicionarProduto} 
+      <Produtos
+        visivel={exibirProdutos}
+        adicionarProduto={adicionarProduto}
       />
-      <Checkout />
+      <Checkout
+        visivel={exibirCheckout}
+        handleExibirProdutos={handleExibirProdutos}
+        total={total}
+        produtos={carrinho}
+        handleLimparCarrinho={handleLimparCarrinho}
+      />
     </div>
   );
 }
