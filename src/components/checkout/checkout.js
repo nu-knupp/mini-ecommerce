@@ -7,6 +7,8 @@ import PropTypes from 'prop-types';
 import ListarEstados from './listar-estados';
 import ListarCidades from "./listar-cidades";
 import { Formik } from 'formik';
+import * as yup from 'yup';
+import { validarCpf, formatarCpf } from '../../utils/cpf-util'
 
 registerLocale('pt', pt);
 
@@ -16,6 +18,19 @@ function Checkout(props) {
   const [formEnviado, setFormEnviado] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [showErroModal, setShowErroModal] = useState(false);
+
+  const schema = yup.object({
+    email: yup.string().email().required(),
+    nomeCompleto: yup.string().required().min(5),
+    cpf: yup.string().required().min(14).max(14)
+      .test('cpf-valido', 'CPF inválido', (cpf) => validarCpf(cpf)),
+    endereco: yup.string().min(5).required(),
+    cidade: yup.string().required(),
+    estado: yup.string().required(),
+    cep: yup.string().required().min(9).max(9),
+    emailPromocional: yup.string().required(),
+    termosCondicoes: yup.bool().oneOf([true])
+  })
 
   function visivel() {
     return props.visivel ? null : 'hidden'
@@ -61,6 +76,7 @@ function Checkout(props) {
           termosCondicoes: false,
           emailPromocional: 'S'
         }}
+        validationSchema={schema}
       >
         {({
           handleSubmit,
@@ -148,7 +164,10 @@ function Checkout(props) {
                     name="cpf"
                     data-testid="txt-cpf"
                     value={values.cpf}
-                    onChange={handleChange}
+                    onChange={e => {
+                      e.currentTarget.value = formatarCpf(e.currentTarget.value);
+                      handleChange(e);
+                    }}
                     isValid={touched.cpf && !errors.cpf}
                     isInvalid={touched.cpf && !!errors.cpf}
                   />
@@ -216,11 +235,11 @@ function Checkout(props) {
                     isInvalid={touched.cidade && !!errors.cidade}
                   >
                     <option value="">Selecione a cidade</option>
-                    <ListarCidades estado={'RJ'} />
+                    <ListarCidades estado={values.estado} />
                   </Form.Control>
                   <Form.Control.Feedback type="invalid">
                     Selecione o sua cidade.
-                      </Form.Control.Feedback>
+                  </Form.Control.Feedback>
                 </Col>
               </Form.Group>
 
