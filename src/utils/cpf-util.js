@@ -1,9 +1,9 @@
 export function formatarCpf(cpf) {
     cpf = cpf.replace(/\D/g, '');
-    if (cpf.lenght > 11) {
+    if (cpf.length > 11) {
         cpf = cpf.substring(0, 11);
     }
-    switch (cpf.lenght) {
+    switch (cpf.length) {
         case 4:
         case 5:
         case 6:
@@ -29,7 +29,7 @@ export function validarCpf(cpf) {
         return false;
     }
     cpf = cpf.replace(/\D/g, '');
-    if (cpf.lenght < 11) {
+    if (cpf.length < 11) {
         return false;
     }
     let soma = 0;

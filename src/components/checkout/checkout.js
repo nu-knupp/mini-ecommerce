@@ -33,7 +33,7 @@ function Checkout(props) {
   })
 
   function visivel() {
-    return props.visivel ? null : 'hidden'
+    return props.visivel ? null : 'hidden';
   }
 
   function finalizarCompra(values) {
@@ -85,238 +85,238 @@ function Checkout(props) {
           touched,
           errors
         }) => (
-            <Form
-              noValidate
-              style={{ margin: '10px' }}
-              onSubmit={handleSubmit}
-            >
-              <Form.Group as={Row} controlId="email">
-                <Form.Label column sm={3}>
-                  Email
+          <Form
+            noValidate
+            style={{ margin: '10px' }}
+            onSubmit={handleSubmit}
+          >
+            <Form.Group as={Row} controlId="email">
+              <Form.Label column sm={3}>
+                Email
                 </Form.Label>
-                <Col sm={9}>
-                  <Form.Control
-                    type="email"
-                    placeholder="Digite o seu email"
-                    name="email"
-                    data-testid="txt-email"
-                    value={values.email}
-                    onChange={handleChange}
-                    isValid={touched.email && !errors.email}
-                    isInvalid={touched.email && !!errors.email}
-                  />
-                  <Form.Control.Feedback type="invalid">
-                    Digite um email válido.
+              <Col sm={9}>
+                <Form.Control
+                  type="email"
+                  placeholder="Digite o seu email"
+                  name="email"
+                  data-testid="txt-email"
+                  value={values.email}
+                  onChange={handleChange}
+                  isValid={touched.email && !errors.email}
+                  isInvalid={touched.email && !!errors.email}
+                />
+                <Form.Control.Feedback type="invalid">
+                  Digite um email válido.
                   </Form.Control.Feedback>
-                </Col>
-              </Form.Group>
+              </Col>
+            </Form.Group>
 
-              <Form.Group as={Row} controlId="nomeCompleto">
-                <Form.Label column sm={3}>
-                  Nome Completo
+            <Form.Group as={Row} controlId="nomeCompleto">
+              <Form.Label column sm={3}>
+                Nome Completo
                 </Form.Label>
-                <Col sm={9}>
-                  <Form.Control
-                    type="text"
-                    placeholder="Digite o seu nome completo"
-                    name="nomeCompleto"
-                    data-testid="txt-nome-completo"
-                    value={values.nomeCompleto}
-                    onChange={handleChange}
-                    isValid={touched.nomeCompleto && !errors.nomeCompleto}
-                    isInvalid={touched.nomeCompleto && !!errors.nomeCompleto}
-                  />
-                  <Form.Control.Feedback type="invalid">
-                    Digite o seu nome completo (mínimo 5 caracteres).
+              <Col sm={9}>
+                <Form.Control
+                  type="text"
+                  placeholder="Digite o seu nome completo"
+                  name="nomeCompleto"
+                  data-testid="txt-nome-completo"
+                  value={values.nomeCompleto}
+                  onChange={handleChange}
+                  isValid={touched.nomeCompleto && !errors.nomeCompleto}
+                  isInvalid={touched.nomeCompleto && !!errors.nomeCompleto}
+                />
+                <Form.Control.Feedback type="invalid">
+                  Digite o seu nome completo (mínimo 5 caracteres).
                   </Form.Control.Feedback>
-                </Col>
-              </Form.Group>
+              </Col>
+            </Form.Group>
 
-              <Form.Group as={Row} controlId="dataNascimento">
-                <Form.Label column sm={3}>
-                  Data de nascimento
+            <Form.Group as={Row} controlId="dataNascimento">
+              <Form.Label column sm={3}>
+                Data de nascimento
                 </Form.Label>
-                <Col sm={9}>
-                  <DatePicker
-                    locate="pt"
-                    peekNextMonth
-                    showMonthDropdown
-                    showYearDropdown
-                    dropdownMode="select"
-                    dateFormat="dd/MM/yyyy"
-                    placeholderText="Selecione a data"
-                    withPortal
-                    selected={dataNascimento}
-                    onChange={handleDataNascimento}
-                    className={datePickerCss()}
-                  />
-                </Col>
-              </Form.Group>
+              <Col sm={9}>
+                <DatePicker
+                  locate="pt"
+                  peekNextMonth
+                  showMonthDropdown
+                  showYearDropdown
+                  dropdownMode="select"
+                  dateFormat="dd/MM/yyyy"
+                  placeholderText="Selecione a data"
+                  withPortal
+                  selected={dataNascimento}
+                  onChange={handleDataNascimento}
+                  className={datePickerCss()}
+                />
+              </Col>
+            </Form.Group>
 
-              <Form.Group as={Row} controlId="cpf">
-                <Form.Label column sm={3}>
-                  CPF
+            <Form.Group as={Row} controlId="cpf">
+              <Form.Label column sm={3}>
+                CPF
                 </Form.Label>
-                <Col sm={9}>
-                  <Form.Control
-                    type="text"
-                    placeholder="Digite o seu CPF"
-                    name="cpf"
-                    data-testid="txt-cpf"
-                    value={values.cpf}
-                    onChange={e => {
-                      e.currentTarget.value = formatarCpf(e.currentTarget.value);
-                      handleChange(e);
-                    }}
-                    isValid={touched.cpf && !errors.cpf}
-                    isInvalid={touched.cpf && !!errors.cpf}
-                  />
-                  <Form.Control.Feedback type="invalid">
-                    Digite um CPF válido.
+              <Col sm={9}>
+                <Form.Control
+                  type="text"
+                  placeholder="Digite o seu CPF"
+                  name="cpf"
+                  data-testid="txt-cpf"
+                  value={values.cpf}
+                  onChange={e => {
+                    e.currentTarget.value = formatarCpf(e.currentTarget.value);
+                    handleChange(e);
+                  }}
+                  isValid={touched.cpf && !errors.cpf}
+                  isInvalid={touched.cpf && !!errors.cpf}
+                />
+                <Form.Control.Feedback type="invalid">
+                  Digite um CPF válido.
                   </Form.Control.Feedback>
-                </Col>
-              </Form.Group>
+              </Col>
+            </Form.Group>
 
-              <Form.Group as={Row} controlId="endereco">
-                <Form.Label column sm={3}>
-                  Endereço
+            <Form.Group as={Row} controlId="endereco">
+              <Form.Label column sm={3}>
+                Endereço
                 </Form.Label>
-                <Col sm={9}>
-                  <Form.Control
-                    type="text"
-                    placeholder="Digite o seu endereço completo"
-                    name="endereco"
-                    data-testid="txt-endereco"
-                    value={values.endereco}
-                    onChange={handleChange}
-                    isValid={touched.endereco && !errors.endereco}
-                    isInvalid={touched.endereco && !!errors.endereco}
-                  />
-                  <Form.Control.Feedback type="invalid">
-                    Digite o seu endereço.
+              <Col sm={9}>
+                <Form.Control
+                  type="text"
+                  placeholder="Digite o seu endereço completo"
+                  name="endereco"
+                  data-testid="txt-endereco"
+                  value={values.endereco}
+                  onChange={handleChange}
+                  isValid={touched.endereco && !errors.endereco}
+                  isInvalid={touched.endereco && !!errors.endereco}
+                />
+                <Form.Control.Feedback type="invalid">
+                  Digite o seu endereço.
                   </Form.Control.Feedback>
-                </Col>
-              </Form.Group>
+              </Col>
+            </Form.Group>
 
-              <Form.Group as={Row} controlId="estado">
-                <Form.Label column sm={3}>
-                  Estado
+            <Form.Group as={Row} controlId="estado">
+              <Form.Label column sm={3}>
+                Estado
                 </Form.Label>
-                <Col sm={9}>
-                  <Form.Control
-                    as="select"
-                    name="estado"
-                    data-testid="txt-estado"
-                    value={values.estado}
-                    onChange={handleChange}
-                    isValid={touched.estado && !errors.estado}
-                    isInvalid={touched.estado && !!errors.estado}
-                  >
-                    <ListarEstados />
-                  </Form.Control>
-                  <Form.Control.Feedback type="invalid">
-                    Selecione o seu estado.
+              <Col sm={9}>
+                <Form.Control
+                  as="select"
+                  name="estado"
+                  data-testid="txt-estado"
+                  value={values.estado}
+                  onChange={handleChange}
+                  isValid={touched.estado && !errors.estado}
+                  isInvalid={touched.estado && !!errors.estado}
+                >
+                  <ListarEstados />
+                </Form.Control>
+                <Form.Control.Feedback type="invalid">
+                  Selecione o seu estado.
                   </Form.Control.Feedback>
-                </Col>
-              </Form.Group>
+              </Col>
+            </Form.Group>
 
-              <Form.Group as={Row} controlId="cidade">
-                <Form.Label column sm={3}>
-                  Cidade
+            <Form.Group as={Row} controlId="cidade">
+              <Form.Label column sm={3}>
+                Cidade
                 </Form.Label>
-                <Col sm={9}>
-                  <Form.Control
-                    as="select"
-                    name="cidade"
-                    data-testid="cidade"
-                    value={values.cidade}
-                    onChange={handleChange}
-                    isvalid={touched.cidade && !errors.cidade}
-                    isInvalid={touched.cidade && !!errors.cidade}
-                  >
-                    <option value="">Selecione a cidade</option>
-                    <ListarCidades estado={values.estado} />
-                  </Form.Control>
-                  <Form.Control.Feedback type="invalid">
-                    Selecione o sua cidade.
+              <Col sm={9}>
+                <Form.Control
+                  as="select"
+                  name="cidade"
+                  data-testid="cidade"
+                  value={values.cidade}
+                  onChange={handleChange}
+                  isvalid={touched.cidade && !errors.cidade}
+                  isInvalid={touched.cidade && !!errors.cidade}
+                >
+                  <option value="">Selecione a cidade</option>
+                  <ListarCidades estado={values.estado} />
+                </Form.Control>
+                <Form.Control.Feedback type="invalid">
+                  Selecione o sua cidade.
                   </Form.Control.Feedback>
-                </Col>
-              </Form.Group>
+              </Col>
+            </Form.Group>
 
-              <Form.Group as={Row} controlId="cep">
-                <Form.Label column sm={3}>
-                  CEP
+            <Form.Group as={Row} controlId="cep">
+              <Form.Label column sm={3}>
+                CEP
                 </Form.Label>
-                <Col sm={9}>
-                  <Form.Control
-                    type="text"
-                    placeholder="Digite o seu CEP"
-                    name="cep"
-                    data-testid="txt-cep"
-                    value={values.cep}
-                    onChange={handleChange}
-                    isValid={touched.cep && !errors.cep}
-                    isInvalid={touched.cep && !!errors.cep}
-                  />
-                  <Form.Control.Feedback type="invalid">
-                    Digite o seu CEP.
+              <Col sm={9}>
+                <Form.Control
+                  type="text"
+                  placeholder="Digite o seu CEP"
+                  name="cep"
+                  data-testid="txt-cep"
+                  value={values.cep}
+                  onChange={handleChange}
+                  isValid={touched.cep && !errors.cep}
+                  isInvalid={touched.cep && !!errors.cep}
+                />
+                <Form.Control.Feedback type="invalid">
+                  Digite o seu CEP.
                       </Form.Control.Feedback>
-                </Col>
-              </Form.Group>
+              </Col>
+            </Form.Group>
 
-              <Form.Group as={Row} controlId="emailPromocional">
-                <Form.Label column sm={12}>
-                  Deseja receber email com promoções?
+            <Form.Group as={Row} controlId="emailPromocional">
+              <Form.Label column sm={12}>
+                Deseja receber email com promoções?
                 </Form.Label>
-                <Form.Check
-                  inline
-                  name="emailPromocional"
-                  type="radio"
-                  id="promocaoSim"
-                  value="S"
-                  label="Sim"
-                  style={{ marginLeft: '15px' }}
-                  checked={values.emailPromocional === 'S'}
-                  onChange={handleChange}
-                />
-                <Form.Check
-                  inline
-                  name="emailPromocional"
-                  type="radio"
-                  id="promocaoSim"
-                  value="N"
-                  label="Não"
-                  checked={values.emailPromocional === 'N'}
-                  onChange={handleChange}
-                />
-              </Form.Group>
+              <Form.Check
+                inline
+                name="emailPromocional"
+                type="radio"
+                id="promocaoSim"
+                value="S"
+                label="Sim"
+                style={{ marginLeft: '15px' }}
+                checked={values.emailPromocional === 'S'}
+                onChange={handleChange}
+              />
+              <Form.Check
+                inline
+                name="emailPromocional"
+                type="radio"
+                id="promocaoSim"
+                value="N"
+                label="Não"
+                checked={values.emailPromocional === 'N'}
+                onChange={handleChange}
+              />
+            </Form.Group>
 
-              <Form.Group as={Row} controlId="termosCondicoes">
-                <Form.Check
-                  name="termosCondicoes"
-                  label="Concordo com os termos e condições"
-                  style={{ marginLeft: '15px' }}
-                  data-testid="check-termos-condicoes"
-                  value={values.termosCondicoes}
-                  onChange={handleChange}
-                  isValid={touched.termosCondicoes && !errors.termosCondicoes}
-                  isInvalid={touched.termosCondicoes && !!errors.termosCondicoes}
-                />
-              </Form.Group>
+            <Form.Group as={Row} controlId="termosCondicoes">
+              <Form.Check
+                name="termosCondicoes"
+                label="Concordo com os termos e condições"
+                style={{ marginLeft: '15px' }}
+                data-testid="check-termos-condicoes"
+                value={values.termosCondicoes}
+                onChange={handleChange}
+                isValid={touched.termosCondicoes && !errors.termosCondicoes}
+                isInvalid={touched.termosCondicoes && !!errors.termosCondicoes}
+              />
+            </Form.Group>
 
-              <Form.Group as={Row} controlId="finalizarCompra">
-                <Col className="text-center" sm={12}>
-                  <Button
-                    type="submit"
-                    variant="success"
-                    data-testid="btn-finalizar-compra"
-                  >
-                    Finalizar Compra
+            <Form.Group as={Row} controlId="finalizarCompra">
+              <Col className="text-center" sm={12}>
+                <Button
+                  type="submit"
+                  variant="success"
+                  data-testid="btn-finalizar-compra"
+                >
+                  Finalizar Compra
                   </Button>
-                </Col>
-              </Form.Group>
-            </Form>
-          )}
+              </Col>
+            </Form.Group>
+          </Form>
+        )}
       </Formik>
 
       <Modal show={false} data-testeid="model-compra-sucesso">
